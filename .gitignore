@@ -1,0 +1,10 @@
+# Never commit a real tunnel token.
+# Copy .env.example to .env and put your token there; .env is ignored.
+.env
+.env.*.local
+
+# Editor / OS noise
+.DS_Store
+*.swp
+*.bak
+*.bak.*

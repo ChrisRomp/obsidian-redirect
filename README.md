@@ -23,7 +23,7 @@ nginx does *not* URL-decode `$arg_*`, so percent-encoding passes through byte-fo
 
     docker-compose.yml     # nginx:alpine + cloudflared
     nginx/default.conf     # the redirect logic
-    .env                   # TUNNEL_TOKEN (git-ignored)
+    .env.example           # TUNNEL_TOKEN stub (copy to .env, which is git-ignored)
 
 Stateless — no volumes, no build step, no persisted data.
 
