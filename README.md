@@ -13,19 +13,31 @@ Inspired by [jdevalk/obsid.net](https://github.com/jdevalk/obsid.net) / https://
 
 nginx does *not* URL-decode `$arg_*`, so percent-encoding passes through byte-for-byte — no re-encoding needed, no double-encoding risk.
 
-## Setup
+## Two ways to run it
+
+### Public: GitHub Pages
+
+Use the hosted copy at https://chrisromp.github.io/obsidian-redirect/?vault=X&file=Y.
+
+`pages/index.html` does the same job in the browser with JavaScript. Missing params show an error on the page. Because Pages only serves static files, the page always returns **200**, not 308/400, and there is no `/healthz`. Changes under `pages/` deploy automatically when pushed to `main` (`.github/workflows/pages.yml`).
+
+### Self-host: Docker
+
+Image: `ghcr.io/chrisromp/obsidian-redirect` (nginx:alpine + `nginx/default.conf`), built for amd64 and arm64. Pushing a `v*` tag (for example `v1.0.0`) publishes `1.0.0`, `1.0`, and `latest` (`.github/workflows/docker.yml`).
 
 1. Create a Cloudflare Tunnel with a public hostname pointing at `http://nginx:8080`.
 2. Copy `.env.example` to `.env` and paste the tunnel token.
-3. `docker compose up -d`
+3. `docker compose up -d` (or `docker compose up -d --build` to build locally)
 
 ## Files
 
-    docker-compose.yml     # nginx:alpine + cloudflared
+    pages/index.html       # GitHub Pages version (client-side redirect)
+    Dockerfile             # self-host image
+    docker-compose.yml     # redirect image + cloudflared
     nginx/default.conf     # the redirect logic
     .env.example           # TUNNEL_TOKEN stub (copy to .env, which is git-ignored)
 
-Stateless — no volumes, no build step, no persisted data.
+Stateless — no volumes, no persisted data.
 
 ## nginx gotchas
 

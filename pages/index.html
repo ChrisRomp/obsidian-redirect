@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="referrer" content="no-referrer">
+  <title>Opening Obsidian…</title>
+  <style>
+    body { font: 16px/1.5 system-ui, sans-serif; max-width: 40rem; margin: 4rem auto; padding: 0 1rem; }
+    code { background: #8882; padding: 0 .25em; border-radius: 3px; }
+  </style>
+</head>
+<body>
+  <p id="msg">Opening Obsidian…</p>
+  <p><a id="link" hidden>Open in Obsidian</a></p>
+  <script>
+    // Read the raw query string (no decoding) so percent-encoding passes
+    // through byte-for-byte, matching the nginx $arg_* behavior.
+    const args = {};
+    for (const part of location.search.slice(1).split("&")) {
+      const i = part.indexOf("=");
+      const key = i < 0 ? part : part.slice(0, i);
+      if (key && !(key in args)) args[key] = i < 0 ? "" : part.slice(i + 1);
+    }
+
+    const msg = document.getElementById("msg");
+    const missing = ["vault", "file"].find((k) => !args[k]);
+    if (missing) {
+      document.title = "Missing parameter";
+      msg.innerHTML = `Missing <code>${missing}</code> parameter. Usage: <code>?vault=VAULT&amp;file=PATH</code>`;
+    } else {
+      const target = `obsidian://open?vault=${args.vault}&file=${args.file}`;
+      const link = document.getElementById("link");
+      link.href = target;
+      link.hidden = false;
+      location.replace(target);
+    }
+  </script>
+</body>
+</html>
